@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyC5S12OfaWht5ayoPuY0SnWsgGkqRo1ToA</string>
+	<key>GCM_SENDER_ID</key>
+	<string>820764068664</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.example.bulletinBoard</string>
+	<key>PROJECT_ID</key>
+	<string>bulletin-board-6eda5</string>
+	<key>STORAGE_BUCKET</key>
+	<string>bulletin-board-6eda5.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:820764068664:ios:8324673ee09ce2b5cd4fcd</string>
+</dict>
+</plist>

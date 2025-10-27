@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "820764068664",
+    "project_id": "bulletin-board-6eda5",
+    "storage_bucket": "bulletin-board-6eda5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:820764068664:android:f943d550907a792ccd4fcd",
+        "android_client_info": {
+          "package_name": "com.example.bulletin_board"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJQxI1IwSQo2mtEblYU2rNMjWVpcduEEA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
