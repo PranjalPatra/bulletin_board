@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'models/post.dart';
 
 class BulletinBoardScreen extends StatefulWidget {
   final User user;
@@ -30,26 +31,39 @@ class _BulletinBoardScreenState extends State<BulletinBoardScreen>
   Future<void> _addPost() async {
     final text = _postCtrl.text.trim();
     if (text.isEmpty) return;
-    await _posts.add({'text': text, 'createdAt': FieldValue.serverTimestamp()});
+    await _posts.add({
+      'text': text,
+      'createdAt': FieldValue.serverTimestamp(),
+      'authorUid': widget.user.uid,
+    });
     _postCtrl.clear();
   }
 
-  Future<void> _toggleBookmark(String postId, String text) async {
-    final docRef = _bookmarks.doc(postId);
+  Future<void> _toggleBookmark(Post post) async {
+    final docRef = _bookmarks.doc(post.id);
     final snap = await docRef.get();
     if (snap.exists) {
       await docRef.delete();
     } else {
       await docRef.set({
-        'postId': postId,
-        'text': text,
-        'createdAt': FieldValue.serverTimestamp(),
+        'postId': post.id,
+        'text': post.text,
+        'createdAt': post.createdAt != null
+            ? Timestamp.fromDate(post.createdAt!)
+            : FieldValue.serverTimestamp(),
       });
     }
   }
 
   Stream<Set<String>> _bookmarkIdsStream() {
     return _bookmarks.snapshots().map((s) => s.docs.map((d) => d.id).toSet());
+  }
+
+  String _formatDate(DateTime? dt) {
+    if (dt == null) return 'just now';
+    final local = dt.toLocal();
+    return '${local.year}-${local.month.toString().padLeft(2, '0')}-${local.day.toString().padLeft(2, '0')} '
+        '${local.hour.toString().padLeft(2, '0')}:${local.minute.toString().padLeft(2, '0')}';
   }
 
   @override
@@ -75,7 +89,7 @@ class _BulletinBoardScreenState extends State<BulletinBoardScreen>
         ),
         body: TabBarView(
           children: [
-            // Tab 1: All Posts with bookmark toggle
+            // Tab 1: All Posts
             Column(
               children: [
                 Padding(
@@ -128,16 +142,15 @@ class _BulletinBoardScreenState extends State<BulletinBoardScreen>
                             );
                           }
 
+                          final posts = docs.map(Post.fromDoc).toList();
                           return ListView.builder(
-                            itemCount: docs.length,
+                            itemCount: posts.length,
                             itemBuilder: (context, i) {
-                              final doc = docs[i];
-                              final data = doc.data() as Map<String, dynamic>;
-                              final text = (data['text'] as String?) ?? '';
-                              final isBookmarked = bookmarked.contains(doc.id);
-
+                              final p = posts[i];
+                              final isBookmarked = bookmarked.contains(p.id);
                               return ListTile(
-                                title: Text(text),
+                                title: Text(p.text),
+                                subtitle: Text(_formatDate(p.createdAt)),
                                 trailing: IconButton(
                                   tooltip: isBookmarked
                                       ? 'Remove bookmark'
@@ -148,8 +161,7 @@ class _BulletinBoardScreenState extends State<BulletinBoardScreen>
                                         : Icons.bookmark_border,
                                     color: isBookmarked ? Colors.amber : null,
                                   ),
-                                  onPressed: () =>
-                                      _toggleBookmark(doc.id, text),
+                                  onPressed: () => _toggleBookmark(p),
                                 ),
                               );
                             },
@@ -182,8 +194,13 @@ class _BulletinBoardScreenState extends State<BulletinBoardScreen>
                   itemCount: docs.length,
                   itemBuilder: (context, i) {
                     final data = docs[i].data() as Map<String, dynamic>;
-                    final text = (data['text'] as String?) ?? '';
-                    return ListTile(title: Text(text));
+                    final text = data['text'] as String? ?? '';
+                    final ts = data['createdAt'] as Timestamp?;
+                    final dt = ts?.toDate();
+                    return ListTile(
+                      title: Text(text),
+                      subtitle: Text(_formatDate(dt)),
+                    );
                   },
                 );
               },
