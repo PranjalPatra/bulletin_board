@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'bulletin_board_screen.dart';
 import 'login_screen.dart';
-import 'user_info_screen.dart';
 
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
@@ -11,7 +11,9 @@ class AuthGate extends StatelessWidget {
     return StreamBuilder<User?>(
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
-        if (snapshot.hasData) return UserInfoScreen(user: snapshot.data!);
+        if (snapshot.hasData) {
+          return BulletinBoardScreen(user: snapshot.data!);
+        }
         return const LoginScreen();
       },
     );
